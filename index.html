@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ahmad — I'm Sorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-card: rgba(20, 24, 38, 0.88);
+      --border-soft: rgba(235, 196, 175, 0.22);
+      --text-main: #f6efe9;
+      --text-muted: #c9beb6;
+      --accent-rose: #e58fa1;
+      --accent-gold: #e6c38d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(229, 143, 161, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(230, 195, 141, 0.12), transparent 45%),
+        linear-gradient(160deg, #090b10 0%, #111524 55%, #0c0e16 100%);
+      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(229, 143, 161, 0.24);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(18px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 36px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 30px 24px;
+      animation: fadeIn 0.7s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 6vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fff6f2;
+      margin-bottom: 18px;
+    }
+
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 195, 141, 0.22);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+    }
+
+    .music-meta {
+      min-width: 0;
+    }
+
+    .music-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .music-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #161116;
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.96);
+    }
+
+    .letter {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    .signature-row {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .signature {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+    }
+
+    .replay-link {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .replay-link:hover {
+      color: #ffffff;
+      border-color: rgba(230, 195, 141, 0.45);
+    }
+
+    .footer-card {
+      background: rgba(16, 20, 32, 0.85);
+      border: 1px solid rgba(230, 195, 141, 0.22);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .footer-top {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .footer-badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff7f4;
+      background: linear-gradient(135deg, rgba(229, 143, 161, 0.28), rgba(230, 195, 141, 0.24));
+      border: 1px solid rgba(235, 196, 175, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .footer-follow {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-rose);
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="card">
+      <div class="tag">For Ahmad</div>
+      <h1>I'm sorry..❤️</h1>
+
+      <div class="music-bar">
+        <div class="music-meta">
+          <div class="music-title">Background Song • song.mp3</div>
+          <div class="music-status" id="musicStatus">Tap Play to listen while reading</div>
+        </div>
+        <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">Play</button>
+      </div>
+
+      <audio id="bgMusic" src="song.mp3" preload="metadata" loop></audio>
+
+      <p class="letter">
+        I'm sorry I hurt you. I hurt myself too by doing that. I can't change what already happened, and I know one mistake broke everything between us. I'm not asking you to forget it. I'm asking you to see that I'm trying to be better. Losing you feels empty and heavy. The moments we shared meant everything to me. Please don't walk away forever. Give me one more chance to prove I can love you right this time❤️
+      </p>
+
+      <div class="signature-row">
+        <div class="signature">— Ghulaly</div>
+        <button class="replay-link" id="replayBtn" type="button">Restart Song</button>
+      </div>
+    </section>
+
+    <footer class="footer-card">
+      <div class="footer-top">✦ HANDCRAFTED WITH LOVE &amp; CODE ✦</div>
+      <div class="footer-badge">✦ @codedby.romii ✦</div>
+      <div class="footer-follow">Follow our Instagram and TikTok account:</div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/codedby.romii/" target="_blank" rel="noopener noreferrer">@codedby.romii</a>
+        <span> • </span>
+        <a href="https://www.tiktok.com/@codedby.romii" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("musicBtn");
+      const status = document.getElementById("musicStatus");
+      const replayBtn = document.getElementById("replayBtn");
+      const heartsLayer = document.getElementById("heartsLayer");
+      let hasError = false;
+      let isReady = false;
+
+      function syncUI() {
+        const playing = !audio.paused;
+        btn.textContent = playing ? "Pause" : "Play";
+        btn.setAttribute("aria-pressed", String(playing));
+
+        if (hasError) {
+          status.textContent = "song.mp3 not found in repo root";
+        } else if (playing) {
+          status.textContent = "Playing softly for Ahmad";
+        } else if (isReady) {
+          status.textContent = "Paused — tap Play anytime";
+        } else {
+          status.textContent = "Tap Play to listen while reading";
+        }
+      }
+
+      audio.addEventListener("loadedmetadata", () => {
+        hasError = false;
+        isReady = true;
+        syncUI();
+      });
+
+      audio.addEventListener("canplay", () => {
+        hasError = false;
+        isReady = true;
+        syncUI();
+      });
+
+      audio.addEventListener("play", () => {
+        hasError = false;
+        syncUI();
+      });
+
+      audio.addEventListener("pause", syncUI);
+
+      audio.addEventListener("error", () => {
+        hasError = true;
+        isReady = false;
+        syncUI();
+      });
+
+      btn.addEventListener("click", async () => {
+        try {
+          if (audio.paused) {
+            await audio.play();
+          } else {
+            audio.pause();
+          }
+        } catch (err) {
+          hasError = true;
+          syncUI();
+        }
+      });
+
+      replayBtn.addEventListener("click", async () => {
+        audio.currentTime = 0;
+        try {
+          await audio.play();
+        } catch (err) {
+          hasError = true;
+          syncUI();
+        }
+      });
+
+      const symbols = ["♡", "♥", "✦"];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("span");
+        el.className = "heart";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.fontSize = (12 + Math.random() * 12) + "px";
+        el.style.animationDuration = (11 + Math.random() * 10) + "s";
+        el.style.animationDelay = (-Math.random() * 12) + "s";
+        heartsLayer.appendChild(el);
+      }
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
